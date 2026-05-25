@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelLab — Créez votre voyage sur mesure</title>
+  <meta name="description" content="Choisissez votre destination, votre saison et vos préférences. Voyageo génère un programme de voyage personnalisé." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ HEADER (couleur change au scroll) ============ -->
+  <header id="header">
+    <nav class="nav container">
+      <a href="#top" class="logo">
+        <span class="logo-icon">✈</span> TravelLab
+      </a>
+      <ul class="nav-links">
+        <li><a href="#planner">Planifier</a></li>
+        <li><a href="#map">Carte</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+      </ul>
+      <a href="#planner" class="btn btn-dark">Commencer</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="container hero-content">
+      <span class="badge">✨ Itinéraires sur mesure, en quelques secondes</span>
+      <h1 class="hero-title">
+        Le voyage de vos rêves,
+        <span class="gradient-text">dessiné pour vous.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Choisissez une destination, une saison et vos envies — nous composons un programme jour par jour, avec des photos pour vous inspirer.
+      </p>
+      <div class="hero-cta">
+        <a href="#planner" class="btn btn-dark btn-lg">Créer mon programme</a>
+        <a href="#map" class="btn btn-soft btn-lg">Explorer la carte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLANNER ============ -->
+  <section id="planner" class="section container">
+    <div class="section-head">
+      <h2>Composez votre voyage</h2>
+      <p>Trois étapes, un programme parfait.</p>
+    </div>
+
+    <div class="planner-grid">
+      <!-- Step 1 : Destination -->
+      <div class="card-pastel">
+        <div class="step-title"><span class="step-num bg-primary">1</span> Destination</div>
+        <div id="destination-list" class="destination-list"></div>
+        <button id="reset-destination" class="link-btn">Laisser TravelLab choisir</button>
+      </div>
+
+      <!-- Step 2 : Saison -->
+      <div class="card-pastel">
+        <div class="step-title"><span class="step-num bg-secondary">2</span> Saison</div>
+        <div id="season-list" class="season-grid"></div>
+      </div>
+
+      <!-- Step 3 : Préférences -->
+      <div class="card-pastel">
+        <div class="step-title"><span class="step-num bg-accent">3</span> Vos envies</div>
+        <div id="pref-list" class="pref-list"></div>
+        <p class="muted small mt">Sélectionnez-en autant que vous voulez.</p>
+      </div>
+    </div>
+
+    <div class="generate-zone">
+      <button id="generate-btn" class="btn btn-dark btn-xl" disabled>
+        ✨ Générer mon programme
+      </button>
+      <p id="generate-hint" class="muted small">Choisissez au moins une saison</p>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section id="map" class="section container">
+    <div class="section-head">
+      <h2>Notre carte des inspirations</h2>
+      <p>Survolez un point pour découvrir une destination.</p>
+    </div>
+    <div class="map-wrapper">
+      <div id="map-canvas" class="map-canvas"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAM (généré dynamiquement) ============ -->
+  <section id="program" class="section container hidden"></section>
+
+  <!-- ============ DESTINATIONS GRID ============ -->
+  <section id="destinations" class="section container">
+    <div class="section-head left">
+      <h2>Toutes les destinations</h2>
+      <p>Des escapades pastel triées sur le volet.</p>
+    </div>
+    <div id="destinations-grid" class="destinations-grid"></div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TravelLab · Made with ❤ pour les rêveurs</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
